@@ -109,6 +109,7 @@ def extract_llm_usage_stats_from_logs(
     completion_tokens = []
     total_tokens = []
     reasoning_tokens = []
+    cached_input_tokens = []
     duration_per_call = []
     for log in world_logs:
         if isinstance(log, LLMOutputThoughtActionLog):
@@ -117,6 +118,7 @@ def extract_llm_usage_stats_from_logs(
             completion_tokens.append(log.completion_tokens)
             total_tokens.append(log.total_tokens)
             reasoning_tokens.append(log.reasoning_tokens)
+            cached_input_tokens.append(log.cached_input_tokens)
             duration_per_call.append(log.completion_duration)
 
     return {
@@ -125,6 +127,7 @@ def extract_llm_usage_stats_from_logs(
         "completion_tokens": completion_tokens,
         "total_tokens": total_tokens,
         "reasoning_tokens": reasoning_tokens,
+        "cached_input_tokens": cached_input_tokens,
         "completion_duration": duration_per_call,
     }
 

@@ -213,6 +213,17 @@ Action:
                             else getattr(details, "reasoning_tokens", 0)
                         )
                 metadata["reasoning_tokens"] = reasoning or 0
+                # Cached input tokens are part of prompt_tokens. Record them only when the
+                # provider reports them, so a missing count stays distinguishable from zero.
+                prompt_details = getattr(usage, "prompt_tokens_details", None)
+                if prompt_details is not None:
+                    cached = (
+                        prompt_details.get("cached_tokens")
+                        if isinstance(prompt_details, dict)
+                        else getattr(prompt_details, "cached_tokens", None)
+                    )
+                    if cached is not None:
+                        metadata["cached_input_tokens"] = int(cached)
 
             return res, metadata
         except (AuthenticationError, APIError) as e:

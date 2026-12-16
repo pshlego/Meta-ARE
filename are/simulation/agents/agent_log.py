@@ -148,6 +148,8 @@ class LLMOutputThoughtActionLog(BaseAgentLog):
     total_tokens: int = 0
     reasoning_tokens: int = 0
     completion_duration: float = 0.0
+    # None when the provider did not report a cached-input count.
+    cached_input_tokens: int | None = None
 
     def get_content_for_llm(self) -> str | None:
         return self.content

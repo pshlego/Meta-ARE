@@ -709,6 +709,7 @@ class BaseAgent:
                 total_tokens=metadata.get("total_tokens", 0),
                 reasoning_tokens=metadata.get("reasoning_tokens", 0),
                 completion_duration=metadata.get("completion_duration", 0),
+                cached_input_tokens=metadata.get("cached_input_tokens"),
             )
         )
 
